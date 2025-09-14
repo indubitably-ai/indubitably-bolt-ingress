@@ -1,0 +1,24 @@
+version: "1.0"
+base_url: "http://localhost:8080"
+default_ttl: 120
+max_ttl: 300
+
+routes:
+  /v1/echo:
+    price_msat: 3000
+    ttl_seconds: 120
+    description: "Echo service - returns your message with timestamp"
+    method: "GET"
+  
+  /v1/summarize:
+    price_msat: 5000
+    ttl_seconds: 120
+    description: "Text summarization service"
+    method: "POST"
+  
+  # Additional routes for testing
+  /v1/test/*:
+    price_msat: 1000
+    ttl_seconds: 60
+    description: "Test endpoints with wildcard matching"
+    method: "GET"

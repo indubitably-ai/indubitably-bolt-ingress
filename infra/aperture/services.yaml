@@ -1,0 +1,95 @@
+version: '1'
+services:
+- name: v1_echo
+  tier: premium
+  backend:
+    url: http://api:8000
+    timeout: 30s
+  routing:
+    path: /v1/echo
+    method: GET
+  pricing:
+    price_msat: 3000
+    ttl: 120s
+  constraints:
+    capabilities:
+    - L402
+  metadata:
+    description: Echo service - returns your message with timestamp
+- name: v1_summarize
+  tier: premium
+  backend:
+    url: http://api:8000
+    timeout: 30s
+  routing:
+    path: /v1/summarize
+    method: POST
+  pricing:
+    price_msat: 5000
+    ttl: 120s
+  constraints:
+    capabilities:
+    - L402
+  metadata:
+    description: Text summarization service
+- name: v1_test_wildcard
+  tier: premium
+  backend:
+    url: http://api:8000
+    timeout: 30s
+  routing:
+    path: /v1/test/*
+    method: GET
+  pricing:
+    price_msat: 1000
+    ttl: 60s
+  constraints:
+    capabilities:
+    - L402
+  metadata:
+    description: Test endpoints with wildcard matching
+ - name: mockwallet
+  tier: free
+  backend:
+    url: http://mockwallet:6060
+    timeout: 10s
+  routing:
+    path: /mockwallet/*
+    method: GET
+  pricing:
+    price_msat: 0
+    ttl: 60s
+  constraints:
+    capabilities: []
+  metadata:
+    description: Mock wallet passthrough
+ - name: healthz
+  tier: free
+  backend:
+    url: http://api:8000
+    timeout: 10s
+  routing:
+    path: /healthz
+    method: GET
+  pricing:
+    price_msat: 0
+    ttl: 60s
+  constraints:
+    capabilities: []
+  metadata:
+    description: Health check passthrough
+ - name: pricing
+  tier: free
+  backend:
+    url: http://api:8000
+    timeout: 10s
+  routing:
+    path: /.well-known/pricing.json
+    method: GET
+  pricing:
+    price_msat: 0
+    ttl: 60s
+  constraints:
+    capabilities: []
+  metadata:
+    description: Pricing info passthrough
